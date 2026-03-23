@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hof van Saksen — Familieweekend</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5F0E8;
+    --sand-dark: #E8E0D0;
+    --forest: #2D4A3E;
+    --forest-light: #3A6355;
+    --amber: #D4A853;
+    --amber-light: #F0D48A;
+    --rust: #C4603C;
+    --rust-light: #E8855E;
+    --sky: #6B9DAD;
+    --sky-light: #A3CCD8;
+    --cream: #FDFBF7;
+    --charcoal: #2C2C2C;
+    --text: #3A3530;
+    --text-light: #7A7570;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--forest);
+    color: var(--cream);
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(212,168,83,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(107,157,173,0.1) 0%, transparent 50%);
+    animation: shimmer 15s ease-in-out infinite alternate;
+  }
+  @keyframes shimmer {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-5%, 3%); }
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .hero-date {
+    font-size: 1.05rem;
+    color: var(--sky-light);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .hero-family {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .family-tag {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 400;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ─── ALERTS ─── */
+  .alerts {
+    max-width: 720px;
+    margin: -1rem auto 1.5rem;
+    padding: 0 1.25rem;
+    position: relative;
+    z-index: 2;
+  }
+  .alert {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    border-left: 4px solid var(--rust);
+  }
+  .alert.info { border-left-color: var(--sky); }
+  .alert-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-text { font-size: 0.88rem; }
+  .alert-text strong { font-weight: 600; }
+
+  /* ─── NAV ─── */
+  .day-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--sand);
+    border-bottom: 1px solid var(--sand-dark);
+    padding: 0;
+    backdrop-filter: blur(10px);
+  }
+  .day-nav-inner {
+    display: flex;
+    max-width: 720px;
+    margin: 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .day-nav-inner::-webkit-scrollbar { display: none; }
+  .day-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 0.9rem 0.5rem;
+    text-align: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-light);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .day-btn:hover { color: var(--forest); }
+  .day-btn.active {
+    color: var(--forest);
+    border-bottom-color: var(--amber);
+    font-weight: 600;
+  }
+  .day-btn span { display: block; font-size: 0.7rem; font-weight: 400; color: var(--text-light); margin-top: 2px; }
+
+  /* ─── SECTIONS ─── */
+  .day-section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 2rem;
+  }
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--sand-dark);
+  }
+  .day-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .day-icon.fri { background: linear-gradient(135deg, var(--forest), var(--forest-light)); }
+  .day-icon.sat { background: linear-gradient(135deg, var(--amber), #E0B85E); }
+  .day-icon.sun { background: linear-gradient(135deg, var(--sky), #7DB8C8); }
+  .day-icon.tips { background: linear-gradient(135deg, var(--rust), var(--rust-light)); }
+  .day-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--forest);
+  }
+  .day-subtitle { font-size: 0.85rem; color: var(--text-light); margin-top: 2px; }
+  .weather-badge {
+    margin-left: auto;
+    background: var(--cream);
+    border: 1px solid var(--sand-dark);
+    border-radius: 10px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.78rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .weather-temp { font-weight: 600; font-size: 0.95rem; }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; padding-left: 1.75rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--sand-dark);
+    border-radius: 1px;
+  }
+  .t-block {
+    position: relative;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.4s ease both;
+  }
+  .t-block:nth-child(1) { animation-delay: 0.05s; }
+  .t-block:nth-child(2) { animation-delay: 0.1s; }
+  .t-block:nth-child(3) { animation-delay: 0.15s; }
+  .t-block:nth-child(4) { animation-delay: 0.2s; }
+  .t-block:nth-child(5) { animation-delay: 0.25s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .t-dot {
+    position: absolute;
+    left: -1.75rem;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 3px solid var(--forest);
+    z-index: 1;
+  }
+  .t-dot.swim { border-color: var(--sky); background: var(--sky-light); }
+  .t-dot.food { border-color: var(--amber); background: var(--amber-light); }
+  .t-dot.play { border-color: var(--rust); background: var(--rust-light); }
+  .t-dot.rest { border-color: var(--forest); background: #B8D4C8; }
+
+  .t-time {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .t-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .t-card-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .t-card-title .tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tag-swim { background: #D6EEF4; color: #3A7A8C; }
+  .tag-food { background: #F5E8C8; color: #8A6B2A; }
+  .tag-play { background: #F5D8CC; color: #8A4A2A; }
+  .tag-rest { background: #D4E8DC; color: #2D5A3E; }
+  .tag-all { background: #E8DCF0; color: #5A3A6E; }
+  .t-card-desc {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .t-card-desc em { color: var(--text-light); font-style: normal; font-size: 0.82rem; }
+
+  .split-box {
+    margin-top: 0.75rem;
+    border-top: 1px dashed var(--sand-dark);
+    padding-top: 0.75rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .split-group {
+    background: var(--sand);
+    border-radius: 8px;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.82rem;
+  }
+  .split-label {
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .split-label.active { color: var(--rust); }
+  .split-label.relax { color: var(--forest); }
+
+  /* ─── TIPS / GAMES ─── */
+  .tip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 500px) { .tip-grid { grid-template-columns: 1fr; } }
+  .tip-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .tip-card h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .tip-card p { font-size: 0.82rem; color: var(--text); line-height: 1.5; }
+
+  .game-list { list-style: none; }
+  .game-item {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 0.9rem 1.15rem;
+    margin-bottom: 0.6rem;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.03);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .game-rank {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .game-rank.gold { background: var(--amber); color: var(--charcoal); }
+  .game-info h4 { font-size: 0.92rem; font-weight: 600; }
+  .game-info p { font-size: 0.8rem; color: var(--text-light); margin-top: 2px; }
+  .game-ages {
+    margin-left: auto;
+    font-size: 0.7rem;
+    background: var(--sand);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+    color: var(--text-light);
+    white-space: nowrap;
+  }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { list-style: none; margin: 0.5rem 0 1.5rem; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    font-size: 0.88rem;
+    border-bottom: 1px solid var(--sand-dark);
+    cursor: pointer;
+    user-select: none;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 2px solid var(--sand-dark);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 0.7rem;
+    color: transparent;
+  }
+  .checklist li.checked .check-box {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: white;
+  }
+  .checklist li.checked span { text-decoration: line-through; color: var(--text-light); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 2rem 1.25rem 3rem;
+    color: var(--text-light);
+    font-size: 0.8rem;
+  }
+  .footer-heart { color: var(--rust); }
+
+  /* ─── SECTION DIVIDER ─── */
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--sand-dark);
+  }
+
+  @media (max-width: 500px) {
+    .split-box { grid-template-columns: 1fr; }
+    .weather-badge { display: none; }
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    .day-nav { display: none; }
+    .day-section { break-inside: avoid; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Familie van der Meer</div>
+    <h1>Weekend<br>Hof van Saksen</h1>
+    <div class="hero-date">Vrijdag 27 — Zondag 29 maart 2026</div>
+    <div class="hero-family">
+      <span class="family-tag">Joke & Frits</span>
+      <span class="family-tag">Robert & Eveline</span>
+      <span class="family-tag">Julia & Lieke</span>
+      <span class="family-tag">Sebastiaan & Sharon</span>
+      <span class="family-tag">Lizz & Lott</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ALERTS ═══ -->
+<div class="alerts">
+  <div class="alert">
+    <span class="alert-icon">⚠</span>
+    <div class="alert-text">
+      <strong>Sauna dicht t/m eind maart.</strong> De saunalandschap is gesloten voor renovatie. Massages, behandelingen en fitness zijn wél beschikbaar. Plan geen sauna in — dat wordt teleurstelling.
+    </div>
+  </div>
+  <div class="alert info">
+    <span class="alert-icon">🌧</span>
+    <div class="alert-text">
+      <strong>Weer: vrijdag droog (15°C), za/zo buien (9–10°C).</strong> De planning is hierop aangepast: veel binnenactiviteiten op zaterdag en zondag. Het zwembad en Harrewar zijn sowieso overdekt.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DAY NAV ═══ -->
+<nav class="day-nav">
+  <div class="day-nav-inner">
+    <button class="day-btn active" onclick="scrollToDay('friday')">Vrijdag<span>Aankomst</span></button>
+    <button class="day-btn" onclick="scrollToDay('saturday')">Zaterdag<span>Topdag</span></button>
+    <button class="day-btn" onclick="scrollToDay('sunday')">Zondag<span>Afsluiting</span></button>
+    <button class="day-btn" onclick="scrollToDay('boodschappen')">Boodschappen<span>Eten & drinken</span></button>
+    <button class="day-btn" onclick="scrollToDay('paklijst')">Paklijst<span>Spullen & spellen</span></button>
+    <button class="day-btn" onclick="scrollToDay('tips')">Voorbereiding<span>Checklist & spellen</span></button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ VRIJDAG ═══════════════════════════ -->
+<section class="day-section" id="friday">
+  <div class="day-header">
+    <div class="day-icon fri">🌲</div>
+    <div>
+      <div class="day-title">Vrijdag 27 maart</div>
+      <div class="day-subtitle">Ankomen, landen, verkennen</div>
+    </div>
+    <div class="weather-badge">☀ droog<div class="weather-temp">15°C</div></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="t-block">
+      <div class="t-dot"></div>
+      <div class="t-time">16:00 – 17:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Aankomst & installeren <span class="tag tag-all">Iedereen</span></div>
+        <div class="t-card-desc">
+          Check in via de app (digitale sleutel — geen receptie nodig). Rijd direct naar de boerderij. Laat de kinderen het huis verkennen en hun kamer uitkiezen. Zet de koffie aan voor Joke en Frits terwijl de rest uitpakt.
+          <br><em>Tip: parkeer zo dicht mogelijk bij de accommodatie. Er is ruimte naast het huis.</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot"></div>
+      <div class="t-time">17:00 – 18:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Eerste verkenning van het park</div>
+        <div class="t-card-desc">
+          Het is 15°C en droog — perfect om even naar buiten te gaan. Loop rustig naar het centrale gebouw (alle faciliteiten liggen rondom dit punt). Frits en Joke: neem het rustig aan, de paden zijn vlak en verhard. Kinderen kunnen alvast de buitenspeeltuin spotten.
+          <br><br>
+          <strong>Ondertussen via de app reserveren:</strong> bowling voor zaterdag, Grand Café voor zaterdagavond 17:00, en eventueel een Kids Academie voor zondag.
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot food"></div>
+      <div class="t-time">18:00 – 19:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Makkelijk eten <span class="tag tag-food">Eten</span></div>
+        <div class="t-card-desc">
+          Eerste avond: hou het simpel na de reis. Twee goede opties:<br><br>
+          <strong>Optie A — Rapido (snackbar op het park):</strong> Patat, snacks, en broodjes. De kinderen zijn er dol op en het is binnen 10 minuten klaar.<br><br>
+          <strong>Optie B — Poké Bowl avond bij Al Fresco:</strong> Op vrijdagavond heeft Al Fresco een speciaal Aziatisch buffet. Verrassend lekker en iets bijzonderder dan patat. Geschikt voor iedereen.
+          <br><em>Frits hoeft niet ver te lopen: beide restaurants zijn in het centrale gebouw.</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot rest"></div>
+      <div class="t-time">19:30 – 22:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Spelletjesavond #1 <span class="tag tag-rest">Quality time</span></div>
+        <div class="t-card-desc">
+          De eerste avond samen in het huis is goud waard. Lizz en Lott naar bed (of mee spelen als ze nog fit zijn), Julia en Lieke slapen, en dan beginnen met het eerste familiespel. Start met iets actiefs als 30 Seconds of Hints — dat breekt het ijs en iedereen doet mee, ook als Joke wat sneller moe is. Laat de biertjes, snacks en drankjes klaarzetten.
+          <br><em>Zie de spellengids onderaan voor de beste keuzes voor jullie groep.</em>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ZATERDAG ═══════════════════════════ -->
+<section class="day-section" id="saturday" style="background: rgba(212,168,83,0.04); border-top: 1px solid var(--sand-dark);">
+  <div class="day-header">
+    <div class="day-icon sat">⭐</div>
+    <div>
+      <div class="day-title">Zaterdag 28 maart</div>
+      <div class="day-subtitle">De grote dag — actie & hoogtepunt</div>
+    </div>
+    <div class="weather-badge">🌧 buien<div class="weather-temp">10°C</div></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="t-block">
+      <div class="t-dot food"></div>
+      <div class="t-time">08:00 – 09:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Ontbijt in de boerderij <span class="tag tag-food">Eten</span></div>
+        <div class="t-card-desc">
+          Bestel de avond ervoor een ontbijtpakket via de Noordermarkt webshop (verse broodjes, croissants, sap, beleg). Samen ontbijten in het huis is veel relaxter dan met 10 man plus Julia en Lieke naar een restaurant lopen. Let op: bestel voor Eveline glutenvrije broodjes/crackers apart. Koffie zetten, rustig beginnen.
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot swim"></div>
+      <div class="t-time">09:30 – 11:30</div>
+      <div class="t-card">
+        <div class="t-card-title">Zwemmen #1 — Het waterpark <span class="tag tag-swim">Zwemmen</span></div>
+        <div class="t-card-desc">
+          Zwembad open vanaf 09:30. Ga vroeg: dan is het rustiger en hebben de kinderen de glijbanen bijna voor zich alleen. Het waterpark is het absolute hoogtepunt van Hof van Saksen met vijf spectaculaire glijbanen.
+        </div>
+        <div class="split-box">
+          <div class="split-group">
+            <div class="split-label active">Actieve groep</div>
+            Sebastiaan, Sharon, Robert, Eveline + Lizz en Lott op de glijbanen: Bombo (grootste indoor glijbaan ter wereld), Presto (60 km/u!), Intenso (lichtshow), Saltato (funnelglijbaan 195m), wildwaterbaan (107m).
+          </div>
+          <div class="split-group">
+            <div class="split-label relax">Rustgroep</div>
+            Joke & Frits in het verwarmde bad en de whirlpool. Julia en Lieke in het verwarmde peuterbad met Robert en Eveline. Kort en rustig — Joke kan op een bankje kijken als het te druk wordt.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot rest"></div>
+      <div class="t-time">11:30 – 12:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Tussenpauze <span class="tag tag-rest">Rust</span></div>
+        <div class="t-card-desc">
+          Even terug naar het huis: omkleden, Julia en Lieke verschonen, even op adem komen. Joke en Frits kunnen alvast op de bank bijkomen. Dit halfuur is cruciaal — het voorkomt dat de energie te snel opraakt.
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot food"></div>
+      <div class="t-time">12:00 – 13:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Lunch in het Grand Café <span class="tag tag-food">Eten</span></div>
+        <div class="t-card-desc">
+          Seizoensgerechten met biologische streekproducten. Overzichtelijke kaart, rustige sfeer. De kinderen krijgen een kleurplaat. Goede plek voor Frits: rustig zitten, geen lange wandeling nodig vanuit het centrale gebouw.
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot rest"></div>
+      <div class="t-time">13:00 – 15:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Middagpauze — splitmoment <span class="tag tag-rest">Rust</span></div>
+        <div class="t-card-desc">
+          Dit is het moment om de groep te splitsen. Niet iedereen hoeft hetzelfde te doen — dat maakt het weekend juist ontspannen.
+        </div>
+        <div class="split-box">
+          <div class="split-group">
+            <div class="split-label active">Actieve groep</div>
+            Kids (7 & 10) naar <strong>Harrewar</strong> — het indoor speelparadijs van 1000m². Klimmen, glijden, touwladders. Drie zones voor verschillende leeftijden. Ouders kunnen erbij zitten met een koffie.
+          </div>
+          <div class="split-group">
+            <div class="split-label relax">Rustgroep</div>
+            Joke & Frits rusten in de boerderij. Julia en Lieke: dutje. Wie wil: boek een <strong>massage of behandeling</strong> in de Spa (die zijn wél open, alleen de sauna niet). Bel: 0592-245969.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot play"></div>
+      <div class="t-time">15:30 – 17:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Familie-activiteit: Bowling <span class="tag tag-play">Actief</span></div>
+        <div class="t-card-desc">
+          Bowling is dé familiehit — iedereen kan meedoen, inclusief Joke en Frits (je zit/staat en het is binnen). Beperkt aantal banen, dus <strong>reserveer dit vanavond al via de app</strong>. Lizz en Lott vinden dit geweldig, en het is competitief genoeg voor de volwassenen.
+          <br><em>Alternatief bij vol: Adventure Golf (18 holes, maar let op: buiten, en het regent waarschijnlijk). Beter: Bounz Arena (trampolines) voor de kids.</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot food"></div>
+      <div class="t-time">17:00 – 18:30</div>
+      <div class="t-card">
+        <div class="t-card-title">Diner bij Grand Café — het hoogtepunt <span class="tag tag-food">Eten</span></div>
+        <div class="t-card-desc">
+          Seizoensgerechten met biologische streekproducten — gezellige sfeer, ruime tafels, perfect voor een grote groep. Vroeg eten om 17:00 heeft als groot voordeel: de kinderen zijn er nog bij, het is rustiger dan de late avondshift, en Joke en Frits hoeven niet te wachten. <strong>Reserveer vooraf via de app</strong> en vraag om een tafel waar Frits goed kan zitten.
+          <br><em>Tip: vraag naar het dagmenu. De streekproducten wisselen per seizoen en zijn altijd de moeite waard. ★ Eveline kan hier glutenvrij bestellen — check de kaart vooraf even met de bediening.</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot play"></div>
+      <div class="t-time">18:30 – 19:30</div>
+      <div class="t-card">
+        <div class="t-card-title">Avondactiviteit <span class="tag tag-play">Actief</span></div>
+        <div class="t-card-desc">
+          Na het eten met z'n allen:<br><br>
+          <strong>Laser Tag Arena</strong> — Lizz (10) én Lott (7) mogen allebei mee. Sebastiaan, Robert en wie er verder zin in heeft: ook gewoon instappen. Duurt zo'n 20-30 minuten, spannend en actief.<br><br>
+          Joke en Frits: lekker terug naar het huis, rustig op de bank — ze hebben de kinderen genoeg zien stoeien vandaag.
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot rest"></div>
+      <div class="t-time">20:00 – 22:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Spelletjesavond #2 <span class="tag tag-rest">Quality time</span></div>
+        <div class="t-card-desc">
+          Lizz en Lott mogen mee blijven voor de spelletjesavond! Probeer vanavond <strong>Weerwolven</strong> — Lizz (10) snapt de regels prima en Lott (7) kan meedoen als dorpsbewoner. Eén verteller, de rest raadt wie de weerwolf is. Simpele regels, veel gelach, en het wordt elke ronde spannender. Biertjes en drankjes erbij, snoep voor de kids.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ZONDAG ═══════════════════════════ -->
+<section class="day-section" id="sunday" style="border-top: 1px solid var(--sand-dark);">
+  <div class="day-header">
+    <div class="day-icon sun">🌊</div>
+    <div>
+      <div class="day-title">Zondag 29 maart</div>
+      <div class="day-subtitle">Herhalen wat leuk was & warm afsluiten</div>
+    </div>
+    <div class="weather-badge">🌧 buien<div class="weather-temp">9°C</div></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="t-block">
+      <div class="t-dot food"></div>
+      <div class="t-time">08:30 – 09:30</div>
+      <div class="t-card">
+        <div class="t-card-title">Uitgebreid ontbijt in de boerderij <span class="tag tag-food">Eten</span></div>
+        <div class="t-card-desc">
+          Maak er een feestje van: pannenkoeken bakken (neem beslag mee of koop het in de Noordermarkt), plus het broodpakket. Dit is het ontbijt waar iedereen later over praat. Kinderen mogen helpen met bakken.
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot swim"></div>
+      <div class="t-time">09:30 – 11:30</div>
+      <div class="t-card">
+        <div class="t-card-title">Zwemmen #2 — de herhaling <span class="tag tag-swim">Zwemmen</span></div>
+        <div class="t-card-desc">
+          Dit wordt vaak de leukste sessie: de kinderen kennen nu de glijbanen en durven meer. Ze willen de wildwaterbaan nog een keer, en misschien die ene glijbaan die ze gisteren niet durfden. Laat ze los. Joke en Frits: neem het rustig aan of blijf in het huis — geen verplichting.
+        </div>
+        <div class="split-box">
+          <div class="split-group">
+            <div class="split-label active">Actieve groep</div>
+            Alle glijbanen nog een keer! De kids zullen een favoriet hebben gevonden. Laat ze hun persoonlijke record proberen te verslaan op de wildwaterbaan.
+          </div>
+          <div class="split-group">
+            <div class="split-label relax">Rustgroep</div>
+            Joke en Frits: rustige ochtend in de boerderij. Koffie, krant, bijkomen. Ze hebben gisteren genoeg meegemaakt. Julia en Lieke naar het peuterbad met Robert/Eveline, of ook in het huis.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot food"></div>
+      <div class="t-time">12:00 – 13:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Lunch — soep & broodjes <span class="tag tag-food">Eten</span></div>
+        <div class="t-card-desc">
+          Houd het licht: soep en broodjes in de boerderij (koop soep bij de Noordermarkt) of een snelle hap bij het Grand Café. Niet te zwaar — er komt nog een middag.
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot play"></div>
+      <div class="t-time">13:30 – 15:30</div>
+      <div class="t-card">
+        <div class="t-card-title">Kids Academie + vrije tijd <span class="tag tag-play">Actief</span></div>
+        <div class="t-card-desc">
+          Schrijf Lizz en Lott in voor een <strong>Kids Academie</strong>: de Bouw Academie (droomhut bouwen), de Technologie Academie (lasercutter projecten), of de Kook Academie. Ze zijn zelfstandig bezig en vinden het geweldig. Duurt ±1-1,5 uur, voor kinderen vanaf 5 jaar.
+          <br><br>
+          <strong>Ondertussen:</strong> Volwassenen hebben even vrije tijd. Koffie drinken, wandelingetje bij het meer (als het droog is), of alvast beginnen met inpakken.
+          <br><br>
+          <em>Joke en Frits: dit is een mooi moment voor een laatste massage of behandeling als ze dat willen. Of gewoon lekker in het huis.</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot swim"></div>
+      <div class="t-time">15:30 – 17:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Zwemmen #3 — de afsluiter <span class="tag tag-swim">Zwemmen</span></div>
+        <div class="t-card-desc">
+          Laatste keer waterpark. Dit is het afscheidsrondje: nog één keer alle glijbanen, nog één keer de wildwaterbaan. De kinderen zullen dit het beste deel van het weekend noemen. Kort en krachtig: anderhalf uur is genoeg.
+          <br><em>Wie niet meer wil zwemmen: begin met inpakken of drink een koffie bij Rapido.</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot food"></div>
+      <div class="t-time">17:30 – 18:30</div>
+      <div class="t-card">
+        <div class="t-card-title">Afsluitend avondeten <span class="tag tag-food">Eten</span></div>
+        <div class="t-card-desc">
+          Twee goede opties voor de laatste maaltijd:<br><br>
+          <strong>Optie A — Zelf koken in de boerderij:</strong> Koop bij de Noordermarkt kant-en-klare maaltijden, tapas of afhaal-pizza's. Gezellig samen aan tafel, relaxed tempo. Misschien het warmste moment van het weekend.<br><br>
+          <strong>Optie B — Al Fresco (buffet):</strong> Makkelijk, iedereen vindt iets, en je hoeft niet te koken.
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot rest"></div>
+      <div class="t-time">19:00 – 21:00</div>
+      <div class="t-card">
+        <div class="t-card-title">Familiemoment — het weekend afsluiten <span class="tag tag-rest">Quality time</span></div>
+        <div class="t-card-desc">
+          Het allerbelangrijkste moment. Ga samen zitten en laat iedereen zijn of haar hoogtepunt van het weekend vertellen. Ook de kinderen. Dit wordt het verhaal dat jullie later steeds opnieuw vertellen.<br><br>
+          <strong>Maak een familiefoto</strong> — in het huis, of als het droog is bij het meer. Eentje waar iedereen op staat.<br><br>
+          Nog een laatste spelletjesronde als iedereen fit is, of gewoon lekker napraten met een biertje. Julia en Lieke slapen, Lizz en Lott (misschien) ook, volwassenen genieten nog even.
+        </div>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-dot"></div>
+      <div class="t-time">Zondagavond of maandagochtend</div>
+      <div class="t-card">
+        <div class="t-card-title">Vertrek <span class="tag tag-all">Iedereen</span></div>
+        <div class="t-card-desc">
+          <strong>Als je zondagavond vertrekt:</strong> Pak na het eten de auto in, rijd ontspannen naar huis. Kinderen slapen onderweg.<br><br>
+          <strong>Als je maandagochtend vertrekt:</strong> Nóg een ontbijtje in de boerderij, rustig uitchecken, en dan op weg. Scheelt enorm in stress — zeker met Julia en Lieke.
+          <br><em>Tip: uitchecken kan via de app, geen sleutel inleveren nodig.</em>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ BOODSCHAPPEN ═══════════════════════════ -->
+<section class="day-section" id="boodschappen" style="background: rgba(212,168,83,0.06); border-top: 1px solid var(--sand-dark);">
+  <div class="day-header">
+    <div class="day-icon sat">🛒</div>
+    <div>
+      <div class="day-title">Boodschappenlijst</div>
+      <div class="day-subtitle">Alles voor vrijdag t/m zondag — voor 10 personen</div>
+    </div>
+  </div>
+
+  <div class="alert info" style="margin-bottom: 1.5rem;">
+    <span class="alert-icon">🌾</span>
+    <div class="alert-text">
+      <strong>Let op: Eveline eet glutenvrij.</strong> Alle items met een ★ zijn de glutenvrije alternatieven. De rest van de groep eet gewoon mee met de reguliere variant.
+    </div>
+  </div>
+
+  <div class="section-label">Ontbijt (za + zo + evt. ma-ochtend)</div>
+  <ul class="checklist" id="checklist-boodschappen-ontbijt">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Brood — 3 broden wit/bruin (landbrood of tijgerbrood)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>★ Glutenvrij brood — 1 pak (Schär of Consenza)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Croissants — 10 stuks (bakken in de oven)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>★ Glutenvrije crackers of rijstwafels voor Eveline</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Beleg — kaas (jong belegen + oud), ham, kipfilet, pindakaas, hagelslag</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Boter — 1 kuipje roomboter</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Eieren — 2 doosjes (10 stuks) voor roerei/gebakken ei</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Melk — 2 pakken volle melk + 1 pak halfvolle</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Sinaasappelsap — 2 pakken vers</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Fruit — bananen, appels, mandarijnen (genoeg voor 3 ochtenden)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Yoghurt — 1 liter naturel + muesli</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Koffie — 2 pakken filterkoffie (of pads, check welke machine er staat)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Thee — 1 doos zwarte thee + 1 doos kruidenthee</span></li>
+  </ul>
+
+  <div class="section-label">Zondag pannenkoeken-ontbijt</div>
+  <ul class="checklist" id="checklist-pannenkoeken">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Pannenkoekenbeslag — kant-en-klaar (2 flessen) of zelf: 500g bloem, 6 eieren, 1L melk</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>★ Glutenvrij pannenkoekenbeslag — 1 fles (Schär of AH Glutenvrij)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Toppings — stroop, poedersuiker, Nutella, spek, kaas, appel</span></li>
+  </ul>
+
+  <div class="section-label">Lunch (za + zo)</div>
+  <ul class="checklist" id="checklist-lunch">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Extra brood of broodjes voor lunch (afpunten bij bakker)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>★ Extra glutenvrije crackers/broodjes</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Soep — 2 pakken verse tomaten- of groentesoep (voor zondag)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Komkommer, tomaat, sla voor bij de broodjes</span></li>
+  </ul>
+
+  <div class="section-label">Avondeten zondag — zelf koken / tapas</div>
+  <ul class="checklist" id="checklist-avondeten">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Afhaal-pizza's (bestellen bij Noordermarkt) of kant-en-klare oven maaltijden</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>★ Glutenvrije pizza voor Eveline (meenemen uit de supermarkt — Dr. Oetker Glutenvrij)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Óf: tapasplankje — salami, chorizo, olijven, hummus, kaasblokjes, zongedroogde tomaatjes</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>★ Glutenvrije crackers of stokbroodjes voor Eveline bij de tapas</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Stokbrood — 2 stuks (bij de rest van de tapas)</span></li>
+  </ul>
+
+  <div class="section-label">Bier & drinken</div>
+  <ul class="checklist" id="checklist-bier">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Speciaal bier — krat of mixpakket (bijv. La Trappe, Hertog Jan Grand Prestige, Tripel Karmeliet, Duvel) — minimaal 12 flesjes</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Gewoon pils — krat Hertog Jan of Brand (24 stuks)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Wijn — 2 flessen wit + 1 fles rood</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Fris — cola, sinas, cassis (voor Lizz en Lott)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Water — 2 pakken plat (of gebruik kraanwater)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Appelsap — 1 pak (voor de kinderen)</span></li>
+  </ul>
+
+  <div class="section-label">Snacks & zoetigheid</div>
+  <ul class="checklist" id="checklist-snacks">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Chips — 2 zakken (naturel + paprika)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Borrelnootjes — 1 zak</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Blokjes kaas + worst voor bij de borrel</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Snoep voor Lizz en Lott — mix van favoriet (winegums, dropveters, zure matten)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Koekjes — 1 pak (bij de koffie voor Joke en Frits)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>★ Glutenvrije koekjes — 1 pak voor Eveline</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Chocolade — 1 reep melk + 1 reep puur (voor de spelletjesavond)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Popcorn — 2 zakjes magnetron-popcorn</span></li>
+  </ul>
+
+  <div class="section-label">Baby-eten (Julia & Lieke)</div>
+  <ul class="checklist" id="checklist-baby">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Potjes babyvoeding — genoeg voor 3 dagen (check met Robert & Eveline wat ze nodig hebben)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Flesvoeding / melkpoeder (als van toepassing)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Knijpfruitjes — handig voor onderweg in het park</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Rijstwafel-snacks voor peuters</span></li>
+  </ul>
+
+  <div class="tip-card" style="margin-top: 1.5rem;">
+    <h4>💡 Slim inkopen</h4>
+    <p>Doe de grote boodschappen thuis bij de Albert Heijn of Jumbo (ruimere glutenvrij-afdeling). Op het park is een Noordermarkt voor vergeten spullen, verse broodjes en afhaalmaaltijden. Er zit ook een Lidl op korte rijafstand van Hof van Saksen.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PAKLIJST ═══════════════════════════ -->
+<section class="day-section" id="paklijst" style="border-top: 1px solid var(--sand-dark);">
+  <div class="day-header">
+    <div class="day-icon sun">🎒</div>
+    <div>
+      <div class="day-title">Paklijst</div>
+      <div class="day-subtitle">Alles wat je mee moet nemen — niets vergeten</div>
+    </div>
+  </div>
+
+  <div class="section-label">Zwemmen (3× zwemmen gepland!)</div>
+  <ul class="checklist" id="checklist-pak-zwem">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Zwemkleding — voor iedereen (ook Joke en Frits voor het bubbelbad)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Handdoeken — per persoon minimaal 2 (of 1 + sneldrogende handdoek)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Badslippers — voor iedereen</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Zwemluiers — voor Julia en Lieke</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Babyzwempakje — voor Julia en Lieke</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Zwembandjes — voor Lizz (als ze die nog gebruikt)</span></li>
+  </ul>
+
+  <div class="section-label">Kleding</div>
+  <ul class="checklist" id="checklist-pak-kleding">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Regenjas + regenbroek — voor iedereen (buien verwacht op za/zo)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Warme trui/fleece — het wordt 9-10°C buiten</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Comfortabele schoenen — voor wandelen over het park (vlakke paden)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Huispak / joggingbroek — voor de avonden in de boerderij</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Pyjama's — voor Lizz en Lott</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Genoeg ondergoed en sokken voor 3 dagen</span></li>
+  </ul>
+
+  <div class="section-label">Baby-spullen (Julia & Lieke)</div>
+  <ul class="checklist" id="checklist-pak-baby">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Luiers — genoeg voor 3 dagen (±40 stuks)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Billendoekjes — 2 pakken</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Verschoningsmatje</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Buggy / kinderwagen — compact model, makkelijk in het park</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Reiswieg of campingbedje (check of de accommodatie er eentje heeft!)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Babyfoon</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Flesjes, spenen, flessenwarmer</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Slabbetjes en spuugdoekjes</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Knuffels / tuttjes voor het slapen</span></li>
+  </ul>
+
+  <div class="section-label">Spelletjes voor de avonden</div>
+  <ul class="checklist" id="checklist-pak-spellen">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span><strong>30 Seconds</strong> — vrijdagavond opener, snel en luid</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span><strong>Weerwolven van Wakkerdam</strong> — zaterdagavond highlight (koop de kaarten, kost €8)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span><strong>Hints</strong> — als Lizz en Lott nog mee mogen doen 's avonds</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span><strong>Ticket to Ride: Europe</strong> — regenachtige zondagmiddag backup</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span><strong>Uno of Skip-Bo</strong> — makkelijk tussendoor, ook voor de kinderen</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Pak kaarten — voor als het simpel moet (pesten, klaverjassen)</span></li>
+  </ul>
+
+  <div class="section-label">Overig</div>
+  <ul class="checklist" id="checklist-pak-overig">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Telefoonladers — genoeg voor iedereen + verlengsnoer</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Bluetooth-speaker — voor muziek in de boerderij</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Tablet + koptelefoon — voor Lizz en Lott in de auto</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Toilettas — tandenborstel, tandpasta, douchegel, shampoo, deodorant</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Medicijnen — eventueel voor Joke (na CVA) en Frits + paracetamol/ibuprofen</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Zonnebril — voor vrijdag (15°C en droog)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Camera / telefoon opgeladen — voor de familiefoto op zondag!</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Koeltas — voor de boodschappen onderweg en biertjes koud houden</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Vuilniszakken — voor de terugreis (opruimen boerderij)</span></li>
+  </ul>
+
+  <div class="tip-card" style="margin-top: 1.5rem;">
+    <h4>💡 Verdeel de taken</h4>
+    <p>Stuur deze pagina naar Robert en Eveline: zij regelen de baby-spullen voor Julia en Lieke. Jullie regelen de boodschappen en spelletjes. Joke en Frits hoeven niks te regelen — alleen zichzelf en hun medicijnen.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TIPS & GAMES ═══════════════════════════ -->
+<section class="day-section" id="tips" style="background: rgba(196,96,60,0.04); border-top: 1px solid var(--sand-dark);">
+  <div class="day-header">
+    <div class="day-icon tips">✓</div>
+    <div>
+      <div class="day-title">Voorbereiding</div>
+      <div class="day-subtitle">Doe dit vóór vertrek — het maakt het weekend 2× beter</div>
+    </div>
+  </div>
+
+  <div class="section-label">Checklist — tik af wat klaar is</div>
+  <ul class="checklist" id="checklist">
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Download de <strong>Hof van Saksen app</strong> en check in online</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Reserveer <strong>bowling</strong> voor zaterdagmiddag 15:30 (via de app)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Reserveer <strong>Grand Café</strong> voor zaterdagavond 17:00 (via de app)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Reserveer <strong>Kids Academie</strong> voor zondagmiddag (via de app)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Optioneel: boek een <strong>massage/behandeling</strong> voor Joke/Frits (bel 0592-245969)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Bestel <strong>ontbijtpakketten</strong> via de Noordermarkt webshop</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Koop <strong>2-3 bordspellen</strong> (zie aanbevelingen hieronder)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Neem <strong>zwemkleding, handdoeken, badslippers</strong> mee voor iedereen</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Neem <strong>regenkleding</strong> mee — het wordt wisselvallig op za/zo</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Neem <strong>snacks & drankjes</strong> mee voor de avonden (scheelt parkprijzen)</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-box">✓</span><span>Eventueel <strong>pannenkoekenbeslag</strong> meenemen voor zondagochtend</span></li>
+  </ul>
+
+  <div class="section-label">Spellenavonden — de beste keuzes voor jullie groep</div>
+  <ul class="game-list">
+    <li class="game-item">
+      <span class="game-rank gold">1</span>
+      <div class="game-info">
+        <h4>30 Seconds</h4>
+        <p>In 30 seconden zoveel mogelijk begrippen laten raden. Snel, luid, en iedereen doet mee. Perfecte opener voor vrijdagavond. Werkt ook als Joke wat eerder moe is — korte rondes.</p>
+      </div>
+      <span class="game-ages">12+ (7+ met hulp)</span>
+    </li>
+    <li class="game-item">
+      <span class="game-rank gold">2</span>
+      <div class="game-info">
+        <h4>Weerwolven van Wakkerdam</h4>
+        <p>Eén verteller, de rest speelt dorpsbewoner of weerwolf. Elke nacht eet de weerwolf iemand op, overdag stemt het dorp. Intens, grappig, en het wordt elke ronde beter. Topspel voor zaterdagavond.</p>
+      </div>
+      <span class="game-ages">10+ volwassenen</span>
+    </li>
+    <li class="game-item">
+      <span class="game-rank">3</span>
+      <div class="game-info">
+        <h4>Hints</h4>
+        <p>Uitbeelden, tekenen en omschrijven in teams. Lizz en Lott kunnen volledig meedoen. Veel beweging en gelach — ideaal als ze nog op zijn.</p>
+      </div>
+      <span class="game-ages">Alle leeftijden</span>
+    </li>
+    <li class="game-item">
+      <span class="game-rank">4</span>
+      <div class="game-info">
+        <h4>Codenames (Duet of Pictures)</h4>
+        <p>Geef hints van één woord om je team naar de juiste kaarten te leiden. Strategisch maar toegankelijk. De Pictures-versie werkt ook voor kinderen.</p>
+      </div>
+      <span class="game-ages">10+ (Pictures: 8+)</span>
+    </li>
+    <li class="game-item">
+      <span class="game-rank">5</span>
+      <div class="game-info">
+        <h4>Ticket to Ride: Europe</h4>
+        <p>Bouw treinroutes door Europa. Rustiger tempo, strategisch maar niet ingewikkeld. Perfect voor een regenachtige zondagmiddag als alternatief voor een buitenactiviteit. De kids van 7 en 10 kunnen prima mee.</p>
+      </div>
+      <span class="game-ages">8+</span>
+    </li>
+  </ul>
+
+  <div class="section-label">Praktische tips</div>
+  <div class="tip-grid">
+    <div class="tip-card">
+      <h4>📱 De App is alles</h4>
+      <p>Inchecken, reserveren, menukaarten bekijken, openingstijden checken — alles gaat via de Hof van Saksen app. Download hem vóór vertrek en maak een account aan.</p>
+    </div>
+    <div class="tip-card">
+      <h4>👥 Splitsen = sleutel</h4>
+      <p>Niet alles hoeft samen. Als Joke en Frits even rusten terwijl de kids glijbanen doen, is iedereen gelukkiger. Plan bewust 2-3 splitmomenten per dag.</p>
+    </div>
+    <div class="tip-card">
+      <h4>🏪 Noordermarkt</h4>
+      <p>De parkwinkel voor verse broodjes, ontbijt, afhaalmaaltijden, pizza's, tapas en dagelijkse boodschappen. Er is ook een Lidl op korte rijafstand voor grotere inkopen.</p>
+    </div>
+    <div class="tip-card">
+      <h4>👶 Julia & Lieke bepalen het tempo</h4>
+      <p>Met twee kleintjes is flexibiliteit key. Bouw vaste rustmomenten in (13:00-15:00) maar wees bereid om te schuiven als het nodig is.</p>
+    </div>
+    <div class="tip-card">
+      <h4>👴 Korte afstanden</h4>
+      <p>Alle faciliteiten liggen rondom het centrale gebouw. De paden zijn vlak en verhard. Voor Frits is dit ideaal — maximaal 5-10 minuten lopen naar alles.</p>
+    </div>
+    <div class="tip-card">
+      <h4>🌧 Weer-proof</h4>
+      <p>Bij regen: zwembad, Harrewar, bowling, Kids Academie, laser tag — alles is binnen. Jullie hebben geen probleem. Neem wel regenkleding mee voor de korte stukjes buiten.</p>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  Met veel zorg gemaakt voor de familie Van der Meer <span class="footer-heart">♥</span><br>
+  Hof van Saksen — 27 t/m 29 maart 2026
+</div>
+
+<script>
+  // ─── NAV SCROLL ───
+  function scrollToDay(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ─── ACTIVE NAV ON SCROLL ───
+  const sections = ['friday', 'saturday', 'sunday', 'boodschappen', 'paklijst', 'tips'];
+  const buttons = document.querySelectorAll('.day-btn');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = sections.indexOf(entry.target.id);
+        buttons.forEach(b => b.classList.remove('active'));
+        if (idx >= 0) buttons[idx].classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+
+  // ─── CHECKLIST ───
+  function toggleCheck(li) {
+    li.classList.toggle('checked');
+  }
+</script>
+</body>
+</html>
